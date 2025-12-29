@@ -1,0 +1,1349 @@
+/* ================================================================
+TABLE OF CONTENTS:
+1. CORE SETUP & VARIABLES
+2. NAVIGATION (navbar)
+3. HERO SECTION (hero-editorial)
+4. SECTION DIVIDER (section-divider)
+5. DARK VOID / TYPES OF LUMINARIES (type-section)
+6. STATS BAR (stats-grid)
+7. TIMELINE (timeline-section)
+8. MARQUEE (text-marquee)
+9. FULL WIDTH FEATURE (full-width-feature)
+10. OVERLAP / COSMIC NURSERIES (overlap-container)
+11. MASONRY ARCHIVE (masonry-section)
+12. FOOTER (editorial-footer)
+13. CANVAS & EXTRAS
+14. MOBILE RESPONSIVENESS
+================================================================
+*/
+
+/* --- 1. CORE SETUP & VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@300&display=swap');
+
+:root {
+    --bg: #ffffff;
+    --text: #000000;
+    --border: #eeeeee;
+    --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    --safe-pad: 6%; /* Controls the vertical alignment of all text */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.5;
+    width: 100%;
+}
+
+img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* Shared Editorial Components */
+.editorial-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.text-outline {
+    font-family: 'Playfair Display', serif;
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+    text-transform: uppercase;
+}
+
+.mono-font { font-family: 'JetBrains Mono', monospace; }
+
+/* --- 2. NAVIGATION (navbar) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem var(--safe-pad);
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.2rem; 
+    letter-spacing: 3px; 
+    font-weight: 700; 
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* Subtly dim the logo when hovering over the nav links */
+.navbar:has(.nav-links a:hover) .logo {
+    opacity: 0.3;
+}
+
+.nav-links { display: flex; list-style: none; gap: 40px; }
+
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--text); 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    position: relative;
+    padding: 5px 0;
+    transition: opacity 0.4s ease;
+}
+
+/* 1. The "Ghost" Underline Effect */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* 2. Fade out non-hovered links */
+.nav-links:hover a:not(:hover) {
+    opacity: 0.3;
+}
+
+/* 3. The "JOIN US" Button Expansion */
+.nav-extra { 
+    font-size: 0.7rem; 
+    font-weight: 800; 
+    letter-spacing: 2px; 
+    cursor: pointer; 
+    border: 1px solid transparent;
+    padding: 8px 15px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-extra:hover {
+    letter-spacing: 5px; /* Expands the text slightly */
+    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+}
+/* --- MOBILE NAVIGATION (Sandwich Menu) --- */
+
+/* Hide toggle by default on desktop */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 18px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: #000; /* Use #fff if on dark-theme body */
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 768px) {
+    .nav-toggle { display: flex; }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        background: #fff; /* Editorial white */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transform: translateX(100%); /* Hidden off-screen */
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 900;
+    }
+
+    .nav-links.nav-active {
+        transform: translateX(0%);
+    }
+
+    .nav-links a {
+        font-size: 1.5rem; /* Large editorial text on mobile */
+    }
+
+    /* Animation: Turn sandwich into an 'X' */
+    .nav-toggle.open span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    .nav-toggle.open span:nth-child(2) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    .nav-extra { display: none; } /* Hide extra button on small mobile if it crowds the logo */
+}
+
+/* --- 3. HERO SECTION (hero-editorial) --- */
+.hero-editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 90vh;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    padding: 10% var(--safe-pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.85;
+    margin: 1rem 0 2rem 0;
+}
+
+.subtitle { font-size: 0.7rem; font-weight: 700; letter-spacing: 4px; opacity: 0.5; }
+
+.btn-minimal {
+    align-self: flex-start;
+    padding: 12px 30px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-minimal:hover { background: #000; color: #fff; }
+
+/* --- 4. SECTION DIVIDER (section-divider) --- */
+.section-divider {
+    background: #000;
+    color: #fff;
+    padding: 1.2rem;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 6px;
+}
+
+/* --- 5. DARK VOID / TYPES OF LUMINARIES --- */
+/* --- 5. DARK VOID FIX --- */
+.dark-void {
+    background: #000;
+    color: #fff;
+    position: relative;
+    
+    /* THE FIX: Forcing full bleed without 100vw gaps */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    
+    padding: 120px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.dark-void .type-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1400px;
+    width: 90vw; /* Keeps content within view */
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.text-block {
+    position: relative;
+    z-index: 2;
+}
+
+/* The Large Background Letter */
+.ghost-character {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(15rem, 25vw, 25rem);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.05); /* Faint white for dark mode */
+    z-index: -1;
+    top: -60px;
+    left: -30px;
+    line-height: 0.8;
+    pointer-events: none;
+}
+
+/* Typography inside the Void */
+.hollow-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px #fff;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.solid-fill {
+    color: #fff;
+    -webkit-text-stroke: 0;
+    font-style: italic;
+    font-size: 0.9em;
+    display: block;
+    margin-left: 50px;
+}
+
+.description-text {
+    max-width: 450px;
+    opacity: 0.7;
+    border-left: 2px solid #fff; /* Added border-left diversity */
+    padding-left: 30px;
+    margin: 30px 0;
+}
+
+/* Image Stack Overlap */
+.image-stack {
+    position: relative;
+    height: 550px;
+    width: 100%;
+}
+
+.img-large {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.img-small {
+    position: absolute;
+    width: 55%;
+    height: 350px;
+    left: -15%; /* Overlaps back into the text side */
+    top: 50%;
+    transform: translateY(-50%);
+    border: 15px solid #000; /* Blends with the void background */
+    z-index: 3;
+    box-shadow: 30px 0 60px rgba(0,0,0,0.5);
+}
+
+/* Technical Data Diversity */
+.stats-mini {
+    display: flex;
+    gap: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 20px;
+}
+
+.stat-line {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.stat-line span {
+    opacity: 0.4;
+    font-weight: 400;
+}
+
+/* --- 6. STATS BAR (stats-grid) --- */
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    padding: 80px var(--safe-pad);
+    border-bottom: 1px solid var(--border);
+}
+
+.stat-number { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); display: block; }
+.stat-label { font-size: 0.7rem; letter-spacing: 2px; opacity: 0.5; text-transform: uppercase; font-weight: 700; }
+.border-left { border-left: 1px solid var(--border); padding-left: 5%; }
+
+/* --- 7. TIMELINE SECTION (Unified & Integrated) --- */
+.timeline-section {
+    position: relative;
+    padding-bottom: 100px;
+    background: rgba(255, 255, 255, 0.9); /* Glass effect for star visibility */
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+}
+
+/* Header Container - Flex-end handles the right alignment */
+.timeline-header {
+    position: relative;
+    padding: 120px var(--safe-pad) 40px var(--safe-pad);
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; 
+    text-align: right;
+}
+
+/* LEFT SIDE DATA ANCHOR (The "Empty Side" Fix) */
+.timeline-header::before {
+    content: 'DATA_ARCHIVE // 007 \A SCALE: COSMIC \A ORIGIN: BIG_BANG';
+    white-space: pre; 
+    position: absolute;
+    left: var(--safe-pad);
+    top: 150px;
+    font-family: var(--mono, monospace); 
+    font-size: 0.6rem;
+    line-height: 2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.4);
+    border-left: 1px solid #000;
+    padding-left: 15px;
+    z-index: 1;
+    /* Interactive Pulse */
+    animation: tech-pulse 4s infinite alternate ease-in-out;
+}
+
+/* VERTICAL RUNNING LINE */
+.timeline-header::after {
+    content: '';
+    position: absolute;
+    left: var(--safe-pad);
+    top: 250px;
+    width: 1px;
+    height: 150px;
+    background: linear-gradient(to bottom, #000, transparent);
+    opacity: 0.2;
+}
+
+/* MASSIVE HOLLOW TEXT */
+.timeline-header .editorial-label {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1.2px #000;
+    font-size: clamp(3.5rem, 9vw, 8.5rem); 
+    line-height: 0.65;
+    letter-spacing: -3px;
+    margin-bottom: 0;
+    opacity: 0.8;
+    width: 100%;
+}
+
+/* SOLID TEXT BLOCK - THE LIFE */
+.large-title {
+    font-size: clamp(4.5rem, 13vw, 11rem);
+    margin-top: -50px; 
+    position: relative;
+    z-index: 2;
+    letter-spacing: -6px;
+    line-height: 0.8;
+    color: #000;
+}
+
+/* ITALIC CYCLE */
+.indent-text { 
+    display: block; 
+    padding-right: 10%; 
+    font-style: italic; 
+    margin-top: -10px; 
+    -webkit-text-stroke: 0;
+    font-size: 1.1em;
+}
+
+/* RE-POSITIONED YEAR METRIC */
+.floating-year {
+    position: absolute;
+    left: calc(var(--safe-pad) - 10px);
+    top: 420px;
+    writing-mode: vertical-rl;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+/* --- TIMELINE EVENTS GRID --- */
+.timeline-event {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding: 40px var(--safe-pad);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+.timeline-event:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.event-year { 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    font-size: 0.75rem; 
+    color: #000;
+}
+
+.event-content h3 { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.8rem; 
+    margin-bottom: 8px; 
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.event-content p {
+    max-width: 550px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* TECH PULSE ANIMATION */
+@keyframes tech-pulse {
+    0% { opacity: 0.3; transform: translateX(0); }
+    100% { opacity: 0.6; transform: translateX(3px); }
+}
+/* --- 8. MARQUEE (text-marquee) --- */
+.text-marquee {
+    background: #fff;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+    overflow: hidden;
+    
+    /* THE FIX: Ensuring the white bar hits both edges */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+.marquee-content {
+    display: flex;
+    white-space: nowrap;
+    animation: scroll-marquee 20s linear infinite;
+}
+
+@keyframes scroll-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.marquee-content span {
+    font-weight: 800;
+    font-size: 1.2rem;
+    padding-right: 60px;
+    letter-spacing: 8px;
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* --- 9. FULL WIDTH FEATURE (full-width-feature) --- */
+/* --- FULL WIDTH FEATURE --- */
+.full-width-feature {
+    position: relative;
+    width: 100%;
+    min-height: 80vh; /* Ensures it doesn't collapse */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000; /* The "invisible" fix: needs a base black bg */
+}
+
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%; /* Extra height for the scroll movement */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6; /* Dims the image so text pops */
+    z-index: 1;
+}
+
+.feature-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+}
+
+.feature-overlay h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    line-height: 0.9;
+    margin-bottom: 20px;
+}
+
+.split-text { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 6rem); font-style: italic; line-height: 1; }
+.accent-font { font-family: 'Inter', sans-serif; font-style: normal; font-weight: 300; letter-spacing: 15px; text-transform: uppercase; display: block; margin-top: 15px; }
+.caps-detail { margin-top: 30px; letter-spacing: 8px; font-size: 0.7rem; font-weight: 600; }
+
+/* --- 10. OVERLAP / COSMIC NURSERIES (Inverted Layout) --- */
+.overlap-container.inverted-layout {
+    background: #000; 
+    color: #fff !important; /* Forces all text to white */
+    padding: 150px var(--safe-pad);
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Image Stack Logic */
+.overlap-images {
+    position: relative;
+    height: 600px; 
+    width: 100%;
+}
+
+.img-wrapper-top, .img-wrapper-bottom {
+    position: absolute;
+    width: 75%;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-wrapper-top { top: 0; left: 0; z-index: 2; }
+.img-wrapper-bottom { bottom: 50px; right: 0; z-index: 1; }
+
+.overlap-images img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    filter: brightness(0.85); /* Dims images so text pops */
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* TEXT CONTENT AREA */
+.overlap-text { 
+    position: relative; 
+    padding-left: 40px;
+    color: #fff;
+}
+
+/* THE EDITORIAL BLUE HIGHLIGHTS (Fixes the 'Strap' look in your screenshot) */
+.overlap-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem); 
+    line-height: 1.1; /* Increased slightly for the blue boxes */
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    font-weight: 900;
+    margin-bottom: 30px;
+    color: #fff !important;
+}
+
+/* Use this for the "COSMIC NURSERIES" blue bars */
+.highlight-strap {
+    color: #fff;
+    padding: 0 20px;
+    display: table; /* Makes the box only as wide as the text */
+    margin-bottom: 5px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.overlap-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8) !important; /* Forced visibility */
+    max-width: 480px;
+    border-left: 2px solid rgba(255,255,255,0.3);
+    padding-left: 25px;
+}
+
+/* COORDINATES & LABELS */
+.side-label-wrapper { 
+    position: absolute; 
+    left: -40px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+}
+
+.vertical-label { 
+    writing-mode: vertical-rl; 
+    text-transform: uppercase; 
+    font-size: 0.65rem; 
+    letter-spacing: 5px; 
+    opacity: 0.5; 
+    font-weight: 800;
+    color: #fff !important;
+}
+
+.coordinates-block { 
+    margin-top: 50px; 
+    font-family: var(--mono, monospace);
+    font-size: 0.7rem; 
+    letter-spacing: 2px; 
+    font-weight: 700; 
+    color: rgba(255,255,255,0.5) !important;
+}
+
+.small-divider { 
+    width: 60px; 
+    height: 1px; 
+    background: rgba(255,255,255,0.4); 
+    margin: 20px 0; 
+}
+
+/* --- 11. MASONRY ARCHIVE (High-End Graphics Edition) --- */
+.masonry-section { 
+    padding: 150px 6%; 
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+/* --- THE BIG HEADER FIX --- */
+.grid-header { 
+    text-align: center; 
+    margin-bottom: 120px; 
+    max-width: 1200px;
+    z-index: 2; /* Force above the watermark */
+    position: relative;
+}
+
+/* Counter Accent to match Introduction style */
+.grid-header::before {
+    content: '04 / GALLERY';
+    display: block;
+    font-family: var(--mono, monospace);
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #888;
+}
+
+.grid-header h2 {
+    font-family: 'Playfair Display', serif; 
+    font-size: clamp(5rem, 12vw, 10rem); /* Massive, commanding scale */
+    font-weight: 900;
+    line-height: 0.85; /* Tighter line height for the magazine block look */
+    letter-spacing: -6px;
+    margin: 0;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.grid-header p {
+    font-family: var(--mono, monospace);
+    font-size: 1.1rem;
+    color: #444;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+/* Background Design Accents (Watermark) */
+.masonry-section::before {
+    content: "STELLAR_DATA_STREAM";
+    position: absolute;
+    top: 5%;
+    right: -5%;
+    font-family: var(--mono, monospace);
+    font-size: 10vw;
+    color: rgba(0,0,0,0.03);
+    font-weight: 900;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.grid-header { 
+    text-align: center; 
+    margin-bottom: 120px; 
+    max-width: 800px;
+    z-index: 1;
+}
+
+/* --- THE GRID & STAGGERED ANIMATIONS --- */
+.masonry-grid { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    grid-auto-rows: 320px; 
+    gap: 30px; 
+    width: 100%;
+    max-width: 1350px; 
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.masonry-item {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    opacity: 0; 
+    transform: translateY(60px) skewY(2deg); /* Added a slight skew for style */
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Entrance Trigger */
+.masonry-section.active .masonry-item {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+}
+
+/* Stagger Logic: Each item waits slightly longer than the last */
+.masonry-item:nth-child(1) { transition-delay: 0.1s; }
+.masonry-item:nth-child(2) { transition-delay: 0.2s; }
+.masonry-item:nth-child(3) { transition-delay: 0.3s; }
+.masonry-item:nth-child(4) { transition-delay: 0.4s; }
+.masonry-item:nth-child(5) { transition-delay: 0.5s; }
+
+/* --- GRAPHIC UI OVERLAYS --- */
+.masonry-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+}
+
+/* The Technical "Scanner" Line */
+.masonry-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,0.5);
+    z-index: 3;
+    transform: translateY(-100%);
+    transition: none;
+}
+
+.masonry-item:hover::before {
+    animation: scanline 1.5s linear infinite;
+}
+
+/* Corner Brackets UI */
+.masonry-item::after {
+    content: 'REF_00' attr(data-index); /* You can add data-index="1" in HTML */
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-family: var(--mono, monospace);
+    font-size: 0.6rem;
+    color: #fff;
+    background: rgba(0,0,0,0.8);
+    padding: 4px 8px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+    z-index: 4;
+}
+
+.masonry-item:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%) brightness(0.7);
+}
+
+.masonry-item:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scanning Animation */
+@keyframes scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(320px); }
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+    .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .masonry-grid { grid-template-columns: 1fr; }
+    .wide, .tall { grid-column: span 1; grid-row: span 1; }
+}
+
+/* --- 12. FOOTER (editorial-footer) --- */
+.editorial-footer {
+    background: #000; color: #fff;
+    padding: 100px var(--safe-pad) 50px var(--safe-pad);
+}
+
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 100px; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; }
+
+.input-group { display: flex; margin-top: 20px; border-bottom: 1px solid rgba(255,255,255,0.3); }
+.input-group input { background: transparent; border: none; padding: 10px 0; color: #fff; width: 250px; font-family: inherit; }
+.input-group input:focus { outline: none; }
+
+.footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 50px; }
+.footer-links { display: flex; gap: 80px; }
+.link-col { display: flex; flex-direction: column; gap: 10px; }
+.link-header { font-size: 0.7rem; font-weight: 800; opacity: 0.3; text-transform: uppercase; margin-bottom: 10px; }
+.link-col a { color: #fff; text-decoration: none; font-size: 0.85rem; transition: 0.3s; }
+.link-col a:hover { opacity: 0.5; }
+.footer-copyright { font-size: 0.6rem; letter-spacing: 1px; opacity: 0.4; text-align: right; }
+
+/* --- 13. CANVAS & EXTRAS --- */
+#starCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.3; pointer-events: none; }
+
+.reveal-section { opacity: 0; transform: translateY(50px); transition: var(--transition); }
+.reveal-section.active { opacity: 1; transform: translateY(0); }
+
+/* --- 14. MOBILE RESPONSIVENESS --- */
+/* --- 14. MOBILE RESPONSIVENESS & TEXT SPACING FIXES --- */
+
+@media (max-width: 1024px) {
+    /* Prevent text from hitting the screen edges */
+    :root { --safe-pad: 8%; }
+
+    .hero-editorial, .type-section, .overlap-container, .timeline-event, .dark-void .type-section {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .hero-content { border-right: none; border-bottom: 1px solid var(--border); padding: 80px var(--safe-pad); }
+}
+
+@media (max-width: 768px) {
+    /* Fix 1: Stop the "Crushed" look in Headers */
+    h1, h2, .large-title {
+        line-height: 1.1 !important; /* Give more vertical space between lines */
+        letter-spacing: -1px !important; /* Reduce the aggressive negative spacing */
+    }
+
+    /* Fix 2: Prevent overlapping in the Timeline section */
+    .timeline-header {
+        align-items: center;
+        text-align: center;
+        padding-top: 80px;
+    }
+
+    .timeline-header::before {
+        position: relative;
+        left: 0;
+        top: 0;
+        margin-bottom: 30px;
+        display: inline-block;
+    }
+
+    .large-title {
+        margin-top: 10px; /* Space out from the hollow title */
+    }
+
+    /* Fix 3: Masonry Archive Header spacing */
+    .grid-header h2 {
+        font-size: 3.5rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 20px;
+    }
+
+    .grid-header p {
+        font-size: 0.9rem;
+        padding: 0 10px;
+    }
+
+    /* Fix 4: Dark Void Image Stacking */
+    .image-stack {
+        height: 400px;
+    }
+
+    .img-small {
+        width: 70%;
+        left: 15%; /* Center the overlap on mobile */
+        top: 80%;
+    }
+
+    /* Fix 5: Footer Link Clutter */
+    .footer-links {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Fix 6: Ultimate Scale Down for small phones */
+    .grid-header h2 {
+        font-size: 2.8rem !important;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem !important;
+    }
+
+    /* Ensure the "04 / GALLERY" doesn't overlap title */
+    .grid-header::before {
+        margin-bottom: 15px;
+    }
+}
+@media (max-width: 768px) {
+    .carousel-container {
+        width: 95vw;
+        height: 50vh;
+    }
+    
+    .carousel-controls {
+        gap: 15px;
+        width: 90%;
+        justify-content: space-between;
+    }
+
+    .carousel-controls button {
+        padding: 12px 20px;
+        font-size: 0.6rem;
+    }
+    
+    .carousel-label {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+    }
+}
+
+/* --- 15. GALLERY PAGE SPECIFIC --- */
+
+/* Full height container to house the slider */
+.carousel-wrapper {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Design Accent */
+.carousel-wrapper::before {
+    content: "ARCHIVE_INDEX_04";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--mono, monospace);
+    font-size: 15vw;
+    color: rgba(255, 255, 255, 0.03);
+    font-weight: 900;
+    z-index: 0;
+}
+
+.carousel-container {
+    width: 80vw;
+    height: 65vh;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.carousel-slide {
+    display: flex;
+    height: 100%;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.1);
+    transition: transform 2s ease;
+}
+
+.slide:hover img {
+    transform: scale(1.05);
+}
+
+/* --- GALLERY CONTROLS (Editorial Style) --- */
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+    z-index: 3;
+}
+
+.carousel-controls button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-family: var(--mono, monospace);
+    font-size: 0.7rem;
+    padding: 15px 30px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.carousel-controls button:hover {
+    background: #fff;
+    color: #000;
+}
+
+.carousel-label {
+    font-family: var(--mono, monospace);
+    font-size: 0.7rem;
+    color: #fff;
+    letter-spacing: 5px;
+    opacity: 0.5;
+}
+
+/* Active Index Counter (Added via CSS) */
+.carousel-wrapper::after {
+    content: 'STATUS: ACTIVE_STREAM';
+    position: absolute;
+    bottom: 40px;
+    left: 6%;
+    font-family: var(--mono, monospace);
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+}
+/* --- GALLERY HOVER OVERLAYS --- */
+.slide-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 60px 40px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+    color: #fff;
+    opacity: 0; /* Hidden by default */
+    transform: translateY(20px); /* Slight offset for animation */
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none; /* Allows clicks to pass through to the image/container */
+    z-index: 10;
+}
+
+/* Hover State */
+.slide:hover .slide-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide:hover img {
+    transform: scale(1.1); /* Zoom effect on hover */
+    filter: brightness(0.5); /* Dim image to make text readable */
+}
+
+/* Typography inside Overlay */
+.info-label {
+    font-family: var(--mono, monospace);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.6);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.slide-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.slide-info p {
+    font-size: 0.9rem;
+    max-width: 400px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* Mobile Tweak for Hover */
+@media (max-width: 768px) {
+    .slide-info {
+        padding: 30px 20px;
+        opacity: 1; /* Keep visible on mobile since there is no 'hover' */
+        transform: translateY(0);
+        background: rgba(0,0,0,0.4); /* Lighter background for mobile readability */
+    }
+    .slide-info h3 { font-size: 1.5rem; }
+    .slide-info p { font-size: 0.8rem; }
+}
+/* --- 16. ABOUT PAGE (Editorial Team Layout - 4 Member Integrated) --- */
+.about-page {
+    background-color: #fff;
+    color: #000;
+}
+
+.about-hero {
+    padding: 150px var(--safe-pad) 80px;
+    max-width: 1200px;
+}
+
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.85;
+    letter-spacing: -4px;
+    margin: 20px 0;
+    text-transform: uppercase;
+}
+
+.mission-statement {
+    font-size: 1.2rem;
+    max-width: 500px;
+    line-height: 1.6;
+    margin-top: 40px;
+    border-left: 1px solid #000;
+    padding-left: 30px;
+}
+
+/* Updated Grid for 4 Developers + Editorial Block */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px 40px; /* Increased row gap for the staggering effect */
+    padding: 0 var(--safe-pad) 150px;
+    align-items: start;
+}
+
+.profile-item {
+    position: relative;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-item.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-card {
+    background: #f9f9f9;
+    padding: 20px;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-card:hover {
+    transform: translateY(-10px);
+}
+
+.profile-image-wrapper {
+    width: 100%;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    background: #eee;
+}
+
+.profile-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease, transform 0.8s ease;
+}
+
+.profile-card:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.profile-info {
+    margin-top: 25px;
+}
+
+.profile-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.role {
+    font-family: var(--mono, monospace);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+.editorial-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-height: 350px;
+    padding-bottom: 20px;
+    grid-column: span 1;
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 30px;
+    opacity: 0.1;
+    align-self: flex-end;
+}
+
+.editorial-block p {
+    font-family: var(--mono, monospace);
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: #444;
+    text-align: right;
+}
+
+/* --- MOBILE ABOUT --- */
+@media (max-width: 1024px) {
+    .team-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .profile-item { margin-top: 0 !important; }
+    .editorial-block { grid-column: span 2; text-align: left; align-items: flex-start; }
+    .editorial-block p { text-align: left; }
+    .vertical-text { align-self: flex-start; writing-mode: horizontal-tb; font-size: 3rem; }
+}
+
+@media (max-width: 600px) {
+    .team-grid { grid-template-columns: 1fr; }
+    .editorial-block { grid-column: span 1; }
+}
+
